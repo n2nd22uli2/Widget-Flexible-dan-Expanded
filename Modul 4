@@ -1,0 +1,209 @@
+
+//Praktikum
+/*import  'package:flutter/material.dart';
+
+void  main()  {
+  runApp(MyApp());
+}
+
+class  MyApp  extends  StatelessWidget  {
+  @override
+  Widget  build(BuildContext  context)  {
+    return  MaterialApp( title:  'Flexible', home:  Scaffold(
+      appBar:  AppBar(
+        title:  Text('Flexible'),
+      ),
+
+      /*body:  const  Center(
+          child:  Row(
+            children:  [
+              Flexible(flex: 1, child: KotakBiruJempolKecil()),
+              Flexible(flex: 3, child: KotakBiruJempolKecil()),
+              Flexible(flex:  2,  child:  KotakBiruJempolKecil()),*/
+
+       //Ukuran kotak sesuai dengan nilai flex
+       /*body:  const  Center(
+            child:  Row(
+              children:  [
+              Flexible(fit: FlexFit.tight, flex:  1,  child:  KotakBiruJempolKecil()),
+              Flexible(fit: FlexFit.tight,  flex:  3,  child:  KotakBiruJempolKecil()),
+              Flexible(fit: FlexFit.tight,  flex:  2,  child:  KotakBiruJempolKecil()),*/
+
+        //Semua kotak mengisi ruang kosong penuh dengan proporsi flex
+        body:  const  Center(
+            child:  Row(
+              children:  [
+              Flexible(fit: FlexFit.tight,  flex:  1,  child:  KotakBiruJempolKecil()),
+              Flexible(fit: FlexFit.tight,  flex:  3,  child:  KotakBiruJempolKecil()),
+              Flexible(fit: FlexFit.loose,  flex:  2,  child:  KotakBiruJempolKecil()),
+
+
+
+              ],
+          )),
+    ),
+    );
+  }
+}
+
+class  KotakBiruJempolKecil  extends  StatelessWidget  {
+  const  KotakBiruJempolKecil({super.key});
+
+  @override
+  Widget  build(BuildContext  context)  {
+    return  Container( width:  75, height:  75,
+      decoration:  BoxDecoration(
+        color:  Colors.blue,
+        border:  Border.all(color:  Colors.black,  width:  2), borderRadius:  BorderRadius.circular(12),
+      ),
+      child:  Icon( Icons.thumb_up, color:  Colors.white, size:  40,
+      ),
+    );
+  }
+}*/
+
+//Expanded
+/*import  'package:flutter/material.dart';
+
+void  main()  {
+  runApp(MyApp());
+}
+
+class  MyApp  extends  StatelessWidget  {
+  @override
+  Widget  build(BuildContext  context)  {
+    return  MaterialApp( title:  'Expanded', home:  Scaffold(
+      appBar:  AppBar(
+        title:  Text('Expanded'),
+      ),
+      /*body: Column(
+        children: [
+          _kotakUji(Colors.amber, 150, 'Normal'),
+          _kotakUji(Colors.green, 100, 'Flexible'),
+          _kotakUji(Colors.blue, 250, 'Expanded')*/
+
+     /*body:  Column(
+        children:  [
+          _kotakUji(Colors.amber,  150,  'Normal'),
+          Flexible(fit: FlexFit.tight, flex:  1,child:
+          _kotakUji(Colors.green,  100,  'Flexible')),
+          Expanded(flex:  1,  child:
+          _kotakUji(Colors.blue,  250,  'Expanded'))*/
+
+      /*body:  Column(
+        children:  [
+          _kotakUji(Colors.amber,  150,  'Normal'),
+          Flexible(fit: FlexFit.tight, flex:  1,child:
+          _kotakUji(Colors.green,  100,  'Flexible')),
+          Expanded(flex:  2,  child:
+          _kotakUji(Colors.blue,  250,  'Expanded'))*/
+
+      body:  Column(
+        children:  [
+          _kotakUji(Colors.amber,  150,  'Normal'),
+          Flexible(fit: FlexFit.loose, flex:  1,child:
+          _kotakUji(Colors.green,  100,  'Flexible')),
+          Expanded(flex:  2,  child:
+          _kotakUji(Colors.blue,  250,  'Expanded'))
+
+
+
+
+
+
+      ],
+      ),
+    ),
+    );
+  }
+}
+
+Container  _kotakUji(Color  warna,  double  tinggi,  String  teks)  {
+  return  Container(
+    width:  double.infinity, height:  tinggi,
+    color:  warna,
+    alignment:  const  Alignment(0.0,  0.0), child:  Text(
+    teks,
+    style:  const  TextStyle(fontSize:  30,  color:  Colors.white),
+  ),
+  );
+}*/
+
+//Tugas
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(MyApp());
+}
+
+class MyApp extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return MaterialApp(
+      debugShowCheckedModeBanner: false,
+      title: 'Pemutar Musik',
+      home: Scaffold(
+        backgroundColor: Colors.black87,
+        body: Column(
+          children: [
+            // Bagian konten utama (cover album + teks)
+            Expanded(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  // Album art (cover)
+                  Container(
+                    width: 200,
+                    height: 200,
+                    decoration: BoxDecoration(
+                      color: Colors.grey[800],
+                      borderRadius: BorderRadius.circular(20),
+                      image: DecorationImage(
+                        image: AssetImage('assets/album.jpg'), // ganti sesuai gambar
+                        fit: BoxFit.cover,
+                      ),
+                    ),
+                  ),
+                  SizedBox(height: 20),
+                  Text(
+                    'Pemutar Musik',
+                    style: TextStyle(
+                      fontSize: 22,
+                      color: Colors.white,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ],
+              ),
+            ),
+
+            // Bagian kontrol musik agak naik ke atas
+            Container(
+              margin: EdgeInsets.only(bottom: 50), // jarak dari bawah
+              color: Colors.black,
+              padding: EdgeInsets.symmetric(horizontal: 10, vertical: 12),
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceAround,
+                children: [
+                  Icon(Icons.close, color: Colors.white),
+                  Icon(Icons.skip_previous, color: Colors.white),
+                  Container(
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      shape: BoxShape.circle,
+                    ),
+                    padding: EdgeInsets.all(12),
+                    child: Icon(Icons.play_arrow, color: Colors.black, size: 32),
+                  ),
+                  Icon(Icons.skip_next, color: Colors.white),
+                  Icon(Icons.fullscreen, color: Colors.white),
+                ],
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
